@@ -9,11 +9,18 @@ import Skills from './pages/Skills'
 import Home from './pages/Home'
 
 function App() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = window.localStorage.getItem('theme');
+    return savedTheme
+      ? savedTheme === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
     document.body.dataset.theme = isDark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    window.localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
   return (
