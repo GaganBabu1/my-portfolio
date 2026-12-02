@@ -1,193 +1,320 @@
-.pageShell {
-  padding: 24px;
-}
-
-.heroCard,
-.successCard {
-  border: 1px solid var(--border);
-  background: var(--surface-strong);
-}
-
-.heroCard {
-  padding: 28px;
-}
-
-.successCard {
-  max-width: 760px;
+.page {
+  width: min(100% - 64px, 1080px);
   margin: 0 auto;
-  padding: 34px 30px;
+  padding: 48px 0 80px;
+}
+
+.pageHeader {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border);
 }
 
 .eyebrow,
-.sectionLabel {
-  margin: 0 0 14px;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
+.successEyebrow {
+  margin-bottom: 10px;
   color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .title {
-  margin: 0;
+  color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(2.35rem, 5vw, 4.4rem);
-  line-height: 0.96;
-  max-width: 12ch;
+  font-size: clamp(3rem, 6vw, 4.7rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .lead {
-  max-width: 60ch;
-  margin: 16px 0 0;
-  line-height: 1.75;
-  font-size: 1.02rem;
+  max-width: 68ch;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
 }
 
-.layout {
-  margin-top: 28px;
+.contentGrid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.2fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: start;
+  gap: 48px;
+  padding-top: 30px;
 }
 
-.infoCard,
-.formCard {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  backdrop-filter: blur(8px);
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2px 0;
 }
 
-.infoCard {
-  padding: 22px;
+.availability {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 70%, var(--border));
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.67rem;
+}
+
+.availabilityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.location {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.location > svg {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.locationTitle {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.locationText {
+  max-width: 45ch;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.directLinks {
   display: grid;
   gap: 18px;
-  position: sticky;
-  top: 24px;
+  margin-top: 27px;
 }
 
-.formCard {
-  padding: 22px;
+.contactLinkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
 }
 
-.linkGroup {
+.contactIcon {
+  width: 16px;
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.contactLinkCopy {
   display: grid;
-  gap: 6px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--inner-border);
+  gap: 4px;
 }
 
-.linkGroup:last-of-type {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.linkLabel,
-.label {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.contactLink,
-.primaryLink {
-  color: inherit;
+.contactLabel {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 .contactLink {
   width: fit-content;
-  font-family: var(--display);
-  font-size: 1.02rem;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
 }
 
-.noteBox {
-  padding: 14px 16px;
-  border: 1px solid var(--inner-border);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  line-height: 1.6;
+.contactLink:hover,
+.contactLink:focus-visible {
+  color: var(--accent);
+}
+
+.footerNote {
+  max-width: 56ch;
+  margin-top: 27px;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.7;
+}
+
+.formCard {
+  padding: 23px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.formTitle {
+  margin-bottom: 17px;
+  color: var(--ink);
+  font-size: 1.17rem;
+  font-weight: 600;
 }
 
 .form {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: 6px;
+}
+
+.label {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.67rem;
 }
 
 .input,
 .textarea {
   width: 100%;
   border: 1px solid var(--border);
+  border-radius: 4px;
   background: var(--field-bg);
   color: var(--ink);
-  padding: 14px 15px;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.input {
+  min-height: 41px;
+  padding: 9px 11px;
+}
+
+.textarea {
+  min-height: 105px;
+  padding: 10px 11px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
 }
 
 .input:focus,
 .textarea:focus {
-  outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: 1px;
 }
 
-.textarea {
-  min-height: 170px;
-  resize: vertical;
-}
-
-.button,
-.primaryLink {
+.submitButton {
   display: inline-flex;
+  width: 100%;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  width: fit-content;
-  padding: 0 18px;
-  border: 1px solid var(--border);
+  gap: 10px;
+  margin-top: 2px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
   background: var(--accent);
-  color: var(--ink);
-  font-family: var(--mono);
+  color: #1c1917;
   font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  text-decoration: none;
+  font-weight: 600;
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.button:disabled {
-  opacity: 0.75;
+.submitButton:hover:not(:disabled) {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.submitButton:focus-visible,
+.returnLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.submitButton:disabled {
+  opacity: 0.72;
   cursor: progress;
 }
 
-.successText {
-  max-width: 52ch;
-  margin: 14px 0 0;
-  line-height: 1.7;
-  font-size: 1.05rem;
+.successCard {
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--panel);
 }
 
-@media (max-width: 860px) {
-  .pageShell {
-    padding: 16px;
+.successTitle {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 2rem;
+}
+
+.successText {
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.returnLink {
+  display: inline-flex;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 0.84rem;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 40px, 620px);
+    padding: 40px 0 64px;
   }
 
-  .heroCard,
-  .successCard {
-    padding: 20px 16px;
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 23px;
   }
 
-  .layout {
+  .directLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: min(100% - 32px, 620px);
+    padding-top: 34px;
+  }
+
+  .title {
+    font-size: clamp(2.7rem, 12vw, 3.5rem);
+  }
+
+  .directLinks {
     grid-template-columns: 1fr;
   }
 
-  .infoCard {
-    position: static;
+  .formCard {
+    padding: 18px;
   }
 }
