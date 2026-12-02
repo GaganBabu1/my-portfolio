@@ -2,13 +2,21 @@ import { useEffect, useState } from 'react';
 import styles from './Project.module.css';
 import ProjectCard from '../components/ProjectCard';
 
-const filters = ['All', 'MERN', 'Java / Spring Boot'];
+const filters = ['All', 'MERN', 'Java / Spring Boot', 'Internship'];
 
 const projects = [
     {
+        id: 'portfolio',
+        title: 'Portfolio Website',
+        description: 'Personal portfolio website built with React, Tailwind CSS, and React Router, featuring a responsive design, dark mode toggle, and dynamic project filtering.',
+        technologies: ['React', 'Tailwind CSS', 'React Router'],
+        category: 'All',
+        github: 'https://github.com/GaganBabu1/my-portfolio'
+    },
+    {
         id: 'banking',
         title: 'Intelligent Banking System',
-        description: 'Full-stack enterprise banking engine featuring multi-tiered transaction validation, anomaly detection, and automated credit scoring.',
+        description: 'Full-stack banking engine featuring 4 transaction workflows, pessimistic locking to prevent concurrent transfer race conditions, a 4-heuristic anomaly detection engine, and an RBAC-protected admin queue.',
         technologies: ['Java', 'Spring Boot', 'React', 'MySQL'],
         category: 'Java / Spring Boot',
         github: 'https://github.com/GaganBabu1/Intelligent-Banking-System',
@@ -16,25 +24,33 @@ const projects = [
     {
         id: 'eco-route',
         title: 'Eco-Route',
-        description: 'Eco-friendly route recommendation system analyzing real-time air quality, EV charging station availability, and carbon emissions.',
+        description: 'Eco-friendly route recommendation platform integrating 4 external APIs to compute a 0–100 Green Score from distance, CO2 emissions, vehicle type, and AQI, with battery-aware EV charger filtering and SMS route sharing.',
         technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
         category: 'MERN',
         github: 'https://github.com/GaganBabu1/eco-friendly-route-recommendation',
     },
     {
+        id: 'journal-app',
+        title: 'JournalFlow AI',
+        description: 'Multi-user journaling service exposing 11 JWT-secured REST endpoints with a privacy-bounded AI reflection pipeline enforcing explicit consent, PII stripping, 30-entry/15,000-character caps, and timeout fallback.',
+        technologies: ['Java', 'Spring Boot', 'React', 'MongoDB'],
+        category: 'Java / Spring Boot',
+        github: 'https://github.com/GaganBabu1/journal-app',
+    },
+    {
         id: 'ayur-health',
         title: 'Ayur Health Hub',
-        description: 'Ayurvedic healthcare management platform with patient consultation scheduling, symptom-disease mapping, and doctor dashboard.',
-        technologies: ['MERN', 'Tailwind CSS', 'Express', 'MongoDB'],
+        description: 'Healthcare platform with 53 RBAC-secured REST endpoints, a weighted matching engine over 58 symptoms and 15 diseases with triage levels and rule-based fallback, and a dynamic 0–100 health score.',
+        technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
         category: 'MERN',
         github: 'https://github.com/GaganBabu1/ayur-health-hub',
     },
     {
         id: 'vehicle-detection',
         title: 'Vehicle Detection System',
-        description: 'Computer vision and deep learning system for real-time vehicle detection, lane tracking, and obstacle avoidance.',
+        description: 'Computer vision pipeline built during my Syslog Technology internship for real-time vehicle detection on target hardware, paired with REST API integration for backend data processing.',
         technologies: ['Python', 'OpenCV', 'TensorFlow'],
-        category: 'AI / ML',
+        category: 'Internship',
     },
 ];
 

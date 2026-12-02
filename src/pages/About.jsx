@@ -59,7 +59,7 @@ function About() {
                         <div className={styles.resumeOptions}>
                             <a
                                 className={styles.resumeOption}
-                                href="/resumes/java-springboot/Gagan_Babu_Resume_Java.pdf"
+                                href="/resumes/Java%20+%20SpringBoot/Gagan_Babu_Resume_Java.pdf"
                                 download="Gagan_Babu_Resume_Java.pdf"
                             >
                                 Java / Spring Boot
