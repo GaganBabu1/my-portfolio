@@ -1,204 +1,177 @@
-.container {
-  display: grid;
-  gap: 24px;
-  padding: 24px;
+.page {
+  width: min(100% - 64px, 1080px);
+  margin: 0 auto;
+  padding: 70px 0 96px;
 }
 
-.heroCard {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  padding: 32px 24px;
+.pageHeader {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid var(--border);
 }
 
-.eyebrow,
-.kicker {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+.headerCopy {
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
   color: var(--accent);
-  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
 .title {
+  color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.2;
-  margin: 0;
-  max-width: 15ch;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .description {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--ink);
-  margin: 0;
-  max-width: 60ch;
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 
-.categoriesSection {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.categoriesLabel {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0;
-}
-
-.categoryTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.categoryButton {
+.focusBadge {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 0 14px;
+  gap: 9px;
+  margin-bottom: 4px;
+  padding: 9px 12px;
   border: 1px solid var(--border);
-  background: var(--panel);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  font-size: 0.66rem;
 }
 
-.categoryButton:hover {
-  background: var(--cream);
-  transform: translateY(-2px);
-}
-
-.categoryButton.active {
+.badgeMark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--accent);
-  color: var(--panel);
-  border-color: var(--accent);
 }
 
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 20px;
-  padding: 20px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 28px;
+}
+
+.skillCard {
+  min-height: 190px;
+  padding: 24px;
   border: 1px solid var(--border);
   background: var(--panel);
-  
 }
 
-.skillsGridLabel {
-  position: absolute;
-  top: -24px;
-  left: 24px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.categoryTitle {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.categoryNumber {
   color: var(--accent);
-  
+  font-family: var(--mono);
+  font-size: 0.65rem;
 }
 
-.skillsGridWrapper {
-  position: relative;
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-.skillPageBadge {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 6px 10px;
-}
-
-
-.skillPageBadge > span {
+.skillPill {
   display: inline-flex;
+  min-height: 34px;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
+  gap: 7px;
+  padding: 15px 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 
-.skillPageBadge img,
-.skillPageBadge svg {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+.skillLogo {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 18px;
   object-fit: contain;
 }
 
-.skillContent {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
+.skillPill:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  color: var(--accent);
 }
 
-.skillIcon {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  flex: 0 0 40px;
-}
-
-.skillLabel {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1.1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-  .container {
-    padding: 16px;
-    gap: 16px;
+@media (max-width: 760px) {
+  .page {
+    width: min(100% - 40px, 1080px);
+    padding: 54px 0 72px;
   }
 
-  .heroCard {
-    padding: 20px 16px;
-  }
-
-  .categoriesSection,
-  .skillsGridWrapper {
-    padding: 16px;
-  }
-
-  .title {
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  .pageHeader {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 28px;
   }
 
   .skillsGrid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
-    padding: 16px;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    width: min(100% - 32px, 1080px);
   }
 
-  .categoryTabs {
-    gap: 8px;
+  .title {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
   }
 
-  .categoryButton {
-    min-height: 32px;
-    padding: 0 12px;
-    font-size: 0.7rem;
+  .skillsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .skillCard {
+    min-height: 0;
+    padding: 21px 18px;
   }
 }

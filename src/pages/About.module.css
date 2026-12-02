@@ -37,7 +37,7 @@
 }
 
 .title {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--display);
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1;
   margin: 0;
@@ -84,7 +84,7 @@
 
 .primaryLink {
   background: var(--accent);
-  color: var(--panel);
+  color: var(--ink);
 }
 
 .secondaryButton
@@ -99,8 +99,8 @@
 
 .profileCard {
   border: 1px solid var(--border);
-  background: var(--accent);
-  color: var(--panel);
+  background: var(--panel);
+  color: var(--ink);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -121,7 +121,7 @@
 }
 
 .statValue {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--display);
   font-size: 1.5rem;
   line-height: 1.1;
 }
@@ -151,7 +151,7 @@
 
 .sectionTitle {
   margin: 0;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--display);
   font-size: 1.1rem;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .skillName {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--display);
   font-size: 1rem;
 }
 
